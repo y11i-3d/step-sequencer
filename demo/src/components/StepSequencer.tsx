@@ -125,7 +125,7 @@ export const StepSequencer = () => {
         </div>
       </div>
 
-      <div className="w-screen sm:w-auto sm:self-center pb-16 sm:pb-24">
+      <div className="w-screen sm:w-auto sm:self-center pb-24 sm:pb-24">
         <div className="flex flex-col border-y border-black py-4">
           {trackActives.map((track, ti) => (
             <div
