@@ -1,0 +1,47 @@
+{
+  "name": "@y11i-3d/step-sequencer",
+  "description": "",
+  "keywords": [],
+  "version": "1.0.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "workspaces": [
+    "demo"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "prepack": "cp ../README.md README.md && cp ../LICENSE LICENSE"
+  },
+  "peerDependencies": {
+    "jotai": ">=2.19.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.2.0",
+    "globals": "^17.4.0",
+    "jotai": "^2.19.1",
+    "prettier": "^3.8.1",
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.58.1"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Yuichiroh Arai",
+    "url": "https://yuichiroharai.com/"
+  },
+  "repository": "github:y11i-3d/step-sequencer",
+  "homepage": "https://y11i-3d.github.io/step-sequencer/"
+}

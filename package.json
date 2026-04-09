@@ -1,0 +1,8 @@
+{
+  "name": "step-sequencer",
+  "private": true,
+  "workspaces": [
+    "lib",
+    "demo"
+  ]
+}

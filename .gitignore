@@ -1,0 +1,13 @@
+node_modules/
+
+.env*
+
+*.tsbuildinfo
+
+# logs
+*.log
+*.log.*
+
+# OS
+.DS_Store
+Thumbs.db
