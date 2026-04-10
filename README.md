@@ -17,6 +17,8 @@ npm install @y11i-3d/step-sequencer
 
 ## Usage
 
+### Vanilla
+
 ```ts
 import { createSequencer } from "@y11i-3d/step-sequencer";
 import { getDefaultStore } from "jotai/vanilla";
@@ -35,15 +37,21 @@ const sequence = createSequencer(
   store,
 );
 
-// Call on every frame with delta time in seconds
-const tick = (delta: number) => {
-  store.set(sequence.atoms.tick, delta);
-};
-
 // Subscribe to track triggers
 const unsub = store.sub(sequence.atoms.tracks[0].trigger, () => {
   console.log(`track 0 triggered at step ${store.get(sequence.atoms.step)}`);
 });
+
+// Start the ticker
+let lastTime: number;
+const tick = (time: number) => {
+  if (lastTime !== undefined) {
+    store.set(sequence.atoms.tick, (time - lastTime) / 1000);
+  }
+  lastTime = time;
+  requestAnimationFrame(tick);
+};
+const rafId = requestAnimationFrame(tick);
 
 // Toggle a note
 store.set(sequence.atoms.tracks[0].notes[2].active, false);
@@ -52,6 +60,53 @@ store.set(sequence.atoms.tracks[0].notes[2].active, false);
 store.set(sequence.atoms.bpm, 140);
 
 // Cleanup
+cancelAnimationFrame(rafId);
 sequence.dispose();
 unsub();
+```
+
+### React
+
+```tsx
+import { useSequencer } from "@y11i-3d/step-sequencer/react";
+import { useEffect } from "react";
+import { useStore } from "jotai";
+
+const MyComponent = () => {
+  const store = useStore();
+  const sequence = useSequencer({
+    bpm: 120,
+    stepsPerMeasure: 8,
+    tracks: [
+      [true, false, true, false, true, false, true, false],
+      [false, false, true, false, false, false, true, false],
+    ],
+  });
+
+  useEffect(() => {
+    let lastTime: number;
+    let rafId: number;
+
+    const tick = (time: number) => {
+      if (lastTime !== undefined) {
+        store.set(sequence.tick, (time - lastTime) / 1000);
+      }
+      lastTime = time;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    const unsub = store.sub(sequence.tracks[0].trigger, () => {
+      console.log(`track 0 triggered at step ${store.get(sequence.step)}`);
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      unsub();
+    };
+  }, [store, sequence]);
+
+  // ...
+};
 ```
