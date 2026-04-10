@@ -29,7 +29,7 @@ export const createNote = (init: NoteInit, deps: NoteDeps, store?: Store) => {
   });
 
   // ---------- progress
-  let unsubProgress: () => void;
+  let unsubProgress: (() => void) | undefined;
   const handleProgress = () => {
     if (
       !store.get(atoms.triggered) &&

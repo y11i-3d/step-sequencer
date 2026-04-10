@@ -16,7 +16,8 @@ export const createSequencer = (init: SequencerInit, store?: Store) => {
   const atoms = {
     bpm: atom(init.bpm),
     length: atom(
-      Math.max(init.stepsPerMeasure, ...init.tracks.map((t) => t.length)) /
+      () =>
+        Math.max(init.stepsPerMeasure, ...init.tracks.map((t) => t.length)) /
         init.stepsPerMeasure,
     ),
     progress: atom(0),

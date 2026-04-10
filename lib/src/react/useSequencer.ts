@@ -7,8 +7,8 @@ export const useSequencer = (init: SequencerInit, store?: Store) => {
   const defaultStore = useStore();
   store ??= defaultStore;
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const sequence = useMemo(() => createSequencer(init, store), [store]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- init and store are initializers, not reactive deps
+  const sequence = useMemo(() => createSequencer(init, store), []);
 
   useEffect(() => () => sequence.dispose(), [sequence]);
 
