@@ -54,8 +54,11 @@ export const createNote = (init: NoteInit, deps: NoteDeps, store?: Store) => {
   const unsubActive = store.sub(atoms.active, handleActive);
   handleActive();
 
+  let disposed = false;
   return {
     dispose: () => {
+      if (disposed) return;
+      disposed = true;
       unsubReset();
       unsubActive();
       if (unsubProgress) unsubProgress();

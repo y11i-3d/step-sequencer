@@ -12,6 +12,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
     "./*": {
       "types": "./dist/*.d.ts",
       "import": "./dist/*.js"
@@ -25,15 +29,19 @@
     "prepack": "cp ../README.md README.md && cp ../LICENSE LICENSE"
   },
   "peerDependencies": {
-    "jotai": ">=2.19.0"
+    "jotai": ">=2.19.0",
+    "react": ">=18.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/react": "^19.0.0",
     "eslint": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
     "globals": "^17.4.0",
     "jotai": "^2.19.1",
     "prettier": "^3.8.1",
     "prettier-plugin-organize-imports": "^4.3.0",
+    "react": "^19.0.0",
     "typescript": "^6.0.2",
     "typescript-eslint": "^8.58.1"
   },

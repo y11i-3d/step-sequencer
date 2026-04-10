@@ -58,8 +58,11 @@ export const createSequencer = (init: SequencerInit, store?: Store) => {
     };
   });
 
+  let disposed = false;
   return {
     dispose: () => {
+      if (disposed) return;
+      disposed = true;
       tracks.forEach((t) => t.dispose());
     },
     atoms: {
@@ -72,3 +75,4 @@ export const createSequencer = (init: SequencerInit, store?: Store) => {
 };
 
 export type Sequencer = ReturnType<typeof createSequencer>;
+export type SequencerAtoms = Sequencer["atoms"];

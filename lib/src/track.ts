@@ -42,8 +42,11 @@ export const createTrack = (
     };
   });
 
+  let disposed = false;
   return {
     dispose: () => {
+      if (disposed) return;
+      disposed = true;
       notes.forEach((n) => n.dispose());
     },
     atoms: {

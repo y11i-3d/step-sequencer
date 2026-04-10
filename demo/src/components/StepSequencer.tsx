@@ -4,7 +4,7 @@
 import { cNumber } from "@/libs/atom/controls/params";
 import { useAtomControls } from "@/libs/atom/controls/useAtomControls";
 import { serial } from "@/libs/gsap/gsapUtils";
-import { createSequencer } from "@y11i-3d/step-sequencer";
+import { useSequencer } from "@y11i-3d/step-sequencer/react";
 import gsap from "gsap";
 import { atom, useAtomValue, useStore } from "jotai";
 import { useEffect, useMemo, useRef } from "react";
@@ -23,21 +23,18 @@ export const StepSequencer = () => {
   const isDragging = useRef(false);
   const dragValue = useRef(false);
 
-  const sequence = useMemo(
-    () => createSequencer({ bpm: 120, stepsPerMeasure: 8, tracks }, store),
-    [store],
-  );
+  const sequence = useSequencer({ bpm: 120, stepsPerMeasure: 8, tracks });
 
   useAtomControls({
-    bpm: cNumber(sequence.atoms.bpm, { min: 60, max: 240, step: 10 }),
+    bpm: cNumber(sequence.bpm, { min: 60, max: 240, step: 10 }),
   });
 
-  const currentStep = useAtomValue(sequence.atoms.step);
+  const currentStep = useAtomValue(sequence.step);
 
   const atoms = useMemo(
     () => ({
       trackActives: atom((get) =>
-        sequence.atoms.tracks.map((track) =>
+        sequence.tracks.map((track) =>
           track.notes.map((note) => get(note.active)),
         ),
       ),
@@ -45,10 +42,6 @@ export const StepSequencer = () => {
     [sequence],
   );
   const trackActives = useAtomValue(atoms.trackActives);
-
-  useEffect(() => {
-    return () => sequence.dispose();
-  }, [sequence]);
 
   useEffect(() => {
     const onMouseUp = () => {
@@ -66,33 +59,33 @@ export const StepSequencer = () => {
     gsap.set(innerBox, { scale: 0 });
 
     const ticker = (_time: number, deltaTime: number) => {
-      store.set(sequence.atoms.tick, deltaTime / 1000);
+      store.set(sequence.tick, deltaTime / 1000);
     };
     gsap.ticker.add(ticker);
 
-    const unsubTrack1 = store.sub(sequence.atoms.tracks[0].trigger, () => {
-      const stepDuration = 30 / store.get(sequence.atoms.bpm);
+    const unsubTrack1 = store.sub(sequence.tracks[0].trigger, () => {
+      const stepDuration = 30 / store.get(sequence.bpm);
       serial(
         gsap.to(outerBox, { scale: 1, duration: stepDuration / 3 }),
         gsap.to(outerBox, { scale: 0.5, duration: (stepDuration * 2) / 3 }),
       );
     });
 
-    const unsubTrack2 = store.sub(sequence.atoms.tracks[1].trigger, () => {
-      const stepDuration = 30 / store.get(sequence.atoms.bpm);
+    const unsubTrack2 = store.sub(sequence.tracks[1].trigger, () => {
+      const stepDuration = 30 / store.get(sequence.bpm);
       serial(
         gsap.to(innerBox, { scale: 1, duration: stepDuration / 3 }),
         gsap.to(innerBox, { scale: 0, duration: (stepDuration * 2) / 3 }),
       );
     });
 
-    const unsubTrack3 = store.sub(sequence.atoms.tracks[2].trigger, () => {
-      const stepDuration = 15 / store.get(sequence.atoms.bpm);
+    const unsubTrack3 = store.sub(sequence.tracks[2].trigger, () => {
+      const stepDuration = 15 / store.get(sequence.bpm);
       gsap.to(outerBox, { rotation: "+=22.5", duration: stepDuration });
     });
 
-    const unsubTrack4 = store.sub(sequence.atoms.tracks[3].trigger, () => {
-      const stepDuration = 120 / store.get(sequence.atoms.bpm);
+    const unsubTrack4 = store.sub(sequence.tracks[3].trigger, () => {
+      const stepDuration = 120 / store.get(sequence.bpm);
       serial(
         gsap.to(outerBox, {
           borderRadius: "50%",
@@ -137,7 +130,7 @@ export const StepSequencer = () => {
                   key={si}
                   className="group w-[6vw] h-[6vw] sm:w-8 sm:h-8 p-0.5 cursor-pointer select-none"
                   onMouseDown={() => {
-                    const noteAtom = sequence.atoms.tracks[ti].notes[si].active;
+                    const noteAtom = sequence.tracks[ti].notes[si].active;
                     const next = !store.get(noteAtom);
                     store.set(noteAtom, next);
                     isDragging.current = true;
@@ -145,7 +138,7 @@ export const StepSequencer = () => {
                   }}
                   onMouseEnter={() => {
                     if (!isDragging.current) return;
-                    const noteAtom = sequence.atoms.tracks[ti].notes[si].active;
+                    const noteAtom = sequence.tracks[ti].notes[si].active;
                     store.set(noteAtom, dragValue.current);
                   }}
                 >
