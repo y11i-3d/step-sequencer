@@ -1,7 +1,12 @@
 {
   "name": "@y11i-3d/step-sequencer",
   "description": "A lightweight Jotai-based step sequencer library.",
-  "keywords": [],
+  "keywords": [
+    "step-sequencer",
+    "sequencer",
+    "jotai",
+    "react"
+  ],
   "version": "1.0.0",
   "type": "module",
   "files": [
